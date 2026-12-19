@@ -1,0 +1,2 @@
+$ curl -X POST http://localhost:5000/register -H "Content-Type: application/json" -d "{\\"name\\":\\"Ahmed Abobakr\\",\\"email\\":\\"ahmed@example.com\\",\\"phone\\":\\"+201000000000\\",\\"password\\":\\"secret123\\"}"
+{"message":"User registered successfully.","user":{"name":"Ahmed Abobakr","email":"ahmed@example.com","phone":"+201000000000"}}

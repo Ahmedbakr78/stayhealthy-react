@@ -1,7 +1,7 @@
 import FindDoctorSearch from "./FindDoctorSearch.jsx";
 import DoctorCard from "./DoctorCard.jsx";
 
-export default function LandingPage({ search, onSearch, doctors, onBook, bookedIds }) {
+export default function LandingPage({ search, onSearch, doctors, onBook, bookings, onCancel }) {
   const filtered = doctors.filter(
     (d) =>
       d.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -14,9 +14,19 @@ export default function LandingPage({ search, onSearch, doctors, onBook, bookedI
       <FindDoctorSearch search={search} onSearch={onSearch} />
       <div className="doctor-list">
         {filtered.length === 0 && <p>No doctors match your search.</p>}
-        {filtered.map((d) => (
-          <DoctorCard key={d.id} doctor={d} onBook={onBook} booked={bookedIds.includes(d.id)} />
-        ))}
+        {filtered.map((d) => {
+          const booking = bookings.find((b) => b.doctorId === d.id);
+          return (
+            <DoctorCard
+              key={d.id}
+              doctor={d}
+              onBook={onBook}
+              booked={!!booking}
+              bookingId={booking?.id}
+              onCancel={onCancel}
+            />
+          );
+        })}
       </div>
     </section>
   );
