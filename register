@@ -1,2 +1,9 @@
-$ curl -X POST http://localhost:5000/register -H "Content-Type: application/json" -d "{\\"name\\":\\"Ahmed Abobakr\\",\\"email\\":\\"ahmed@example.com\\",\\"phone\\":\\"+201000000000\\",\\"password\\":\\"secret123\\"}"
+$ curl -i -X POST http://localhost:5000/register -H "Content-Type: application/json" -d "{\\"name\\":\\"Ahmed Abobakr\\",\\"email\\":\\"ahmed@example.com\\",\\"phone\\":\\"+201000000000\\",\\"password\\":\\"secret123\\"}"
+HTTP/1.1 201 Created
+Content-Type: application/json
+Date: Sat, 19 Dec 2026 19:35:48 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
 {"message":"User registered successfully.","user":{"name":"Ahmed Abobakr","email":"ahmed@example.com","phone":"+201000000000"}}
